@@ -233,3 +233,17 @@ declare function str:strip-diacritics($str as xs:string*) as xs:string* {
     for $i in $str
     return replace(normalize-unicode($i, 'NFKD'),  '[\p{M}]', '')
 };
+
+(:~
+ : Check if any of the given strings equals any of the search strings.
+ : @param   $args the string(s) that should be checked
+ : @param   $searchStrings value(s) against the check is executed
+ : @return  true if any of the given strings equals any of the search strings, false otherwise
+~:)
+declare function str:any-equals-any($args as xs:string*, $searchStrings as xs:string*) as xs:boolean {
+    some $arg in $args
+    satisfies
+      some $searchString in $searchStrings
+      satisfies
+        $arg = $searchString
+};
