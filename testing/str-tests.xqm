@@ -18,6 +18,13 @@ declare
         str:print-forename-surname($name)
 };
 
+declare
+    %test:args("abcdefgh", 5) %test:assertEquals("abcd…")
+    %test:args("short", 5) %test:assertEquals("short")
+function st:test-shorten-text-exact($string as xs:string, $maxLength as xs:int) as xs:string? {
+    str:shorten-text($string, $maxLength, false())
+};
+
 declare 
     %test:args("Ordoñez, Carlos d'")        %test:assertEquals("Ordonez, Carlos d'")
     %test:args("Heinrich L’Estocq")         %test:assertEquals("Heinrich L’Estocq")
